@@ -2,7 +2,7 @@
 
 **Question:** Is Claude Sonnet 5.5 good enough to read the handwritten kitchen calendar for a weekly briefing, or does Claude Opus 5.5 do meaningfully better?
 
-**Short answer:** Both models passed the pass bar. But Sonnet got 16 event times wrong, all on one page, and Opus got none wrong. The pass bar didn't cover times. Opus did better here, but the test can't show by how much: Opus drafted the answer key, and no photo was new to the prompt.
+**Short answer:** Both models passed the pass bar. But Sonnet got 16 event times wrong, all on one page, and Opus got none wrong. The pass bar didn't cover times. Opus did better here, but the test can't show by how much: Opus drafted the answer key, and only one of the three photos showed a page that was new to the prompt.
 
 ## 1. Setup
 
@@ -10,7 +10,7 @@
 |---|---|
 | Test date | December 15, 2026 |
 | Models | `claude-sonnet-5-5`, `claude-opus-5-5` (confirmed in every run's output) |
-| Photos | 3 (3 seen, 0 unseen). "Seen" means used to develop the prompt. |
+| Photos | 3 (2 seen, 1 unseen). "Seen" means the calendar page was used to develop the prompt. |
 | Active events | 98 |
 | Crossed-out events | 2 |
 | Hard cases | 55 |
@@ -66,6 +66,8 @@ Totals cover all 9 runs. The worst run is the worst result for that row, so diff
 | Crossed-out entries reported as active | 0 of 6 | 0 |
 | Hard cases right | 159 of 165 (96.4%) | 11 of 12 (91.7%) |
 
+**On the one unseen page:** both models captured all 24 active events with the right date in all 3 runs, with no wrong times. Hard cases right: Sonnet 37 of 39, Opus 36 of 39. All of Sonnet's date, time and missed-event errors were on the two seen pages.
+
 Work-schedule marks: both models got all 63 active marks and all 15 crossed-out marks right. An unreadable scribble reported as crossed out counted as right.
 
 ## 4. Time and cost per run
@@ -108,14 +110,15 @@ The owner's answer, word for word: "dont remember, dont know why"
 
 - Sonnet passed the bar, but the bar didn't cover times, and a briefing that flags schedule conflicts depends on them.
 - Opus made no time errors with the same prompt, so it's the stronger candidate. At about $0.09 more per photo, cost isn't a strong reason to avoid it for this step.
-- This test isn't strong enough to settle the choice, because of the answer-key bias and the lack of unseen photos.
+- This test isn't strong enough to settle the choice, because of the answer-key bias and because only one page was unseen.
 
-For the retest: clarify how to return times and am/pm, use unseen pages, write the key without AI, and add a time-accuracy requirement to the pass bar before running.
+For the retest: clarify how to return times and am/pm, use more unseen pages, write the key without AI, and add a time-accuracy requirement to the pass bar before running.
 
 ## 9. Limits
 
 - **Small sample.** Three pages from one household's calendar. Repeat runs show consistency; they don't add new handwriting.
-- **No unseen photos.** All three pages were used to develop the prompt, so results on a new page could be worse.
+- **Only one unseen page.** Two of the three pages were used to develop the prompt. The unseen page had no crossed-out entries, so it didn't test those.
+- **Seen and unseen labels were corrected after the runs.** The owner first said all three pages were seen, then said at least one was new. Project records from October point to the latest page as the new one. This changed no scores.
 - **The answer key could favor Opus.** Claude Opus (version not stated) drafted it. The owner then reported checking every row against the paper calendar.
 - **The key had errors after that check.** Two name spellings were corrected after the runs. Opus made the same two mistakes in every run, so other shared misreadings could remain.
 - **Effect of the corrections.** Every run was rescored. Hard cases right went from 142 to 144 for Sonnet and from 165 to 159 for Opus. No other count changed, and neither did the pass results.

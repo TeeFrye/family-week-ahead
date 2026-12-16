@@ -121,12 +121,12 @@ The Sunday run uses Claude Sonnet 5.5, and I couldn't remember why. So I tested 
 
 **What I took from it:** both models passed, but my pass bar missed something that matters. It didn't check times, and the briefing needs them to catch conflicts.
 
-**Why I'm not switching yet:** the test leans toward Opus. Claude Opus drafted the answer key before I checked it, and all three pages had been used to develop the prompt. Next, I'll fix how the prompt handles times and retest on new pages.
+**Why I'm not switching yet:** the test leans toward Opus. Claude Opus drafted the answer key before I checked it, and only one of the three pages was new to the prompt. Both models captured every event on that page, but one page isn't enough to decide. Next, I'll fix how the prompt handles times and retest on more new pages.
 
 Full method, errors, and limits: [`evals/2026-12-15-calendar-extraction.md`](evals/2026-12-15-calendar-extraction.md)
 
 - [ ] Clarify time and am/pm handling in the extraction prompt
-- [ ] Retest on unseen pages, with a key written without AI and time accuracy in the pass bar
+- [ ] Retest on more unseen pages, with a key written without AI and time accuracy in the pass bar
 
 ### 🅿️ Parked
 - **iOS share-sheet shortcut** ([`shortcuts/send-to-family.md`](shortcuts/send-to-family.md)): Google Drive wouldn't load as a save location in the Files app, so for now screenshots go in through the Drive app's upload button. Worth revisiting if uploading becomes the bottleneck.
