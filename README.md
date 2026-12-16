@@ -107,6 +107,27 @@ The first test also showed that the links work: 10 of 12 proposed events were ad
 - [x] Scheduled Sunday-morning cloud routine
 - [ ] Two weeks of live runs → measure: items caught that we would have missed
 
+### ✅ Phase 6: Test the model choice
+The Sunday run uses Claude Sonnet 5.5, and I couldn't remember why. So I tested it against Claude Opus 5.5 on the riskiest step, reading the handwritten calendar: 3 pages, 98 active events, 3 runs per page on each model, with the pass bar set before any model ran.
+
+| | Sonnet 5.5 | Opus 5.5 |
+|---|---|---|
+| Pass bar | ✅ Pass | ✅ Pass |
+| Events captured on the right date | 290 of 294 (98.6%) | 294 of 294 (100%) |
+| Invented events | 0 | 0 |
+| Crossed-out entries reported as active | 0 of 6 | 0 of 6 |
+| **Wrong times** (not in the pass bar) | **16** | **0** |
+| Average cost per photo | $0.10 | $0.19 |
+
+**What I took from it:** both models passed, but my pass bar missed something that matters. It didn't check times, and the briefing needs them to catch conflicts.
+
+**Why I'm not switching yet:** the test leans toward Opus. Claude Opus drafted the answer key before I checked it, and only one of the three pages was new to the prompt. Both models captured every event on that page, but one page isn't enough to decide. Next, I'll fix how the prompt handles times and retest on more new pages.
+
+Full method, errors, and limits: [`evals/2026-12-15-calendar-extraction.md`](evals/2026-12-15-calendar-extraction.md)
+
+- [ ] Clarify time and am/pm handling in the extraction prompt
+- [ ] Retest on more unseen pages, with a key written without AI and time accuracy in the pass bar
+
 ### 🅿️ Parked
 - **iOS share-sheet shortcut** ([`shortcuts/send-to-family.md`](shortcuts/send-to-family.md)): Google Drive wouldn't load as a save location in the Files app, so for now screenshots go in through the Drive app's upload button. Worth revisiting if uploading becomes the bottleneck.
 
@@ -124,6 +145,7 @@ The first test also showed that the links work: 10 of 12 proposed events were ad
 - **The best integration is sometimes a habit.** One capture rule beat four app integrations.
 - **Keep humans in the loop where trust is fragile.** A shared family calendar is high-trust, so proposals beat automation there.
 - **Ship small and iterate on real feedback.** The email went through five versions in one evening, each from a concrete reaction by its actual reader.
+- **A passing score is only as good as the pass bar.** Both models passed my test, but one got 16 event times wrong, and nothing in the bar checked for that.
 - **Cut what doesn't work quickly.** The shortcut hit a platform wall. A slightly clunkier path that works beats a slick one that doesn't.
 
 ---
@@ -134,5 +156,6 @@ The first test also showed that the links work: 10 of 12 proposed events were ad
 agent/weekly-briefing.md                 # what the Sunday agent does, step by step
 agent/config.example.json                # shape of the private config (no real data)
 prompts/kitchen-calendar-extraction.md   # v2 photo-extraction prompt
+evals/                                   # model test reports (no family data)
 shortcuts/send-to-family.md              # iOS share-sheet shortcut (parked)
 ```
